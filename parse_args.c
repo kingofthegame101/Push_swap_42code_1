@@ -73,7 +73,7 @@ void free_tokens(char **tokens)
 {
     int i;
 
-    if (token == NULL)
+    if (tokens == NULL)
         return ;
     i = 0;
     while (tokens[i] != NULL)

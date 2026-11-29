@@ -68,8 +68,8 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	if (s == NULL)
 		return (NULL);
 	str_len = 0;
-    while (s[str_len] != '\0')
-        str_len++;
+	while (s[str_len] != '\0')
+		str_len++;
 	if (start >= str_len)
 		return (ft_strdup(""));
 	if (len > str_len - start)
