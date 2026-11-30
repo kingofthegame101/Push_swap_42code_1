@@ -91,6 +91,11 @@ void	sort_simple(t_stack *a, t_stack *b, t_bench *bench)
 
 	if (a == NULL || b == NULL || a->size < 2)
 		return ;
+	if (bench && !bench->strategy_name)
+	{
+		bench->strategy_name = "Simple";
+		bench->complexity = "O(n * n)";
+	}
 	while (a->size > 3)
 	{
 		pos = find_min_pos(a);

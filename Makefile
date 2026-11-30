@@ -30,7 +30,8 @@ SRCS		= main.c \
 			  ft_swap.c \
 			  parse_args.c \
 			  parse_args_2.c \
-			  push_swap_utils.c
+			  push_swap_utils.c \
+			  push_swap_utils_2.c
 
 OBJS		= $(SRCS:.c=.o)
 

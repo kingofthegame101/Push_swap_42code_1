@@ -35,7 +35,7 @@ static size_t	ft_int_count(char const *s, char c)
 	return (int_count);
 }
 
-static void	*free_all(char **arr, size_t i)
+static void	*free_arr(char **arr, size_t i)
 {
 	while (i > 0)
 	{
@@ -83,7 +83,7 @@ char	**ft_split(char const *s, char c)
 		start = ft_skip_delimiters(s, c, start);
 		arr[i] = ft_substr(s, start, ft_get_int_len(s, c, start));
 		if (arr[i] == NULL)
-			return (free_all(arr, i));
+			return (free_arr(arr, i));
 		i++;
 		start += ft_get_int_len(s, c, start);
 	}

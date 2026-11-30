@@ -32,6 +32,15 @@ typedef struct s_stack
 	int				size;
 }					t_stack;
 
+typedef enum e_strategy
+{
+	STRAT_NONE,
+	STRAT_SIMPLE,
+	STRAT_MEDIUM,
+	STRAT_COMPLEX,
+	STRAT_ADAPTIVE
+}	t_strategy;
+
 typedef struct s_bench
 {
 	int				enabled;
@@ -57,11 +66,15 @@ void				record_op(t_bench *bench, int *op_count);
 void				*ft_memcpy(void *dest, const void *src, size_t n);
 char				*ft_strdup(const char *s);
 char				*ft_substr(char const *s, unsigned int start, size_t len);
+int					ft_strcmp(const char *s1, const char *s2);
+void				init_bench(t_bench *bench);
 char				**ft_split(char const *s, char c);
 void				free_tokens(char **tokens);
 int					process_tokens(char **tokens, t_stack *stack);
 int					stack_append(t_stack *stack, int value);
 int					parse_args(int argc, char **argv, t_stack *stack);
+int					parse_strategy_argv(int argc, char **argv, t_strategy *strat, int *bench_on);
+void				dispatch_sort(t_stack *a, t_stack *b, t_bench *bench, t_strategy strat);
 void				sort_three_nodes(t_stack *a, t_bench *bench);
 
 void				sa(t_stack *a, t_bench *bench);

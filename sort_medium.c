@@ -104,6 +104,11 @@ void	sort_medium(t_stack *a, t_stack *b, t_bench *bench)
 
 	if (a == NULL || b == NULL || a->top == NULL || a->size < 2)
 		return ;
+	if (bench && !bench->strategy_name)
+	{
+		bench->strategy_name = "Medium";
+		bench->complexity = "O(n * sqrt(n))";
+	}
 	push_chunks_to_b(a, b, bench);
 	if (a->size == 2 && a->top->value > a->top->next->value)
 		sa(a, bench);
