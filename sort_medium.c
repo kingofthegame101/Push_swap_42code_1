@@ -3,26 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   sort_medium.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: wkuay <wkuay@student.42.fr>                +#+  +:+       +#+        */
+/*   By: kitang <kitang@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 17:45:16 by wkuay             #+#    #+#             */
-/*   Updated: 2026/11/29 19:13:26 by wkuay            ###   ########.fr       */
+/*   Updated: 2026/11/30 17:34:46 by kitang           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-// Getting the chunk.
-static int	get_chunk_span(int size)
-{
-	int	span;
 
-	span = 1;
-	while (span * span < size)
-		span++;
-	return (span);
-}
-
-// 
 static void	push_one_chunk(t_stack *a, t_stack *b, t_bench *bench, int limit)
 {
 	int	pushed_in_pass;
@@ -35,24 +24,23 @@ static void	push_one_chunk(t_stack *a, t_stack *b, t_bench *bench, int limit)
 		if (a->top->index < limit)
 		{
 			pb(a, b, bench);
-			pushed_in_pass;
+			pushed_in_pass++;
 		}
 		else
 			ra(a, bench);
 	}
 }
 
-// Guard check. Get the chunk size with the get_chunk_span helper
-// limit is the upper limit of the chunk.
-// 
 static void	push_chunks_to_b(t_stack *a, t_stack *b, t_bench *bench)
 {
-	int	span;
+	int	chunk;
 	int	limit;
 
-	if (a == NULL || b == NULL a->top == NULL || a->size <= 3)
-		return;
-	chunk = get_chunk_span(a->size);
+	if (a == NULL || b == NULL || a->top == NULL || a->size <= 3)
+		return ;
+	chunk = 1;
+	while (chunk * chunk < a->size)
+		chunk++;
 	limit = chunk;
 	while (a->size > 3 && a->top != NULL)
 	{
@@ -63,7 +51,7 @@ static void	push_chunks_to_b(t_stack *a, t_stack *b, t_bench *bench)
 
 static int	find_max_pos(t_stack *stack)
 {
-	t_node *cur;
+	t_node	*cur;
 	int		max_index;
 	int		max_pos;
 	int		pos;
@@ -88,7 +76,7 @@ static int	find_max_pos(t_stack *stack)
 static void	rotate_stack_to_top(t_stack *b, t_bench *bench, int pos)
 {
 	int	rev_steps;
-	
+
 	if (b == NULL || pos <= 0 || pos >= b->size)
 		return ;
 	if (pos <= b->size / 2)
@@ -110,28 +98,26 @@ static void	rotate_stack_to_top(t_stack *b, t_bench *bench, int pos)
 	}
 }
 
-static void	pull_all_from_b(t_stack *a, t_stack *b, t_bench *bench)
+void	sort_medium(t_stack *a, t_stack *b, t_bench *bench)
 {
 	int	pos;
 
-	if (a == NULL || b == NULL || b->top == NULL)
+	if (a == NULL || b == NULL || a->top == NULL || a->size < 2)
 		return ;
-	while (b->size > 0 && b->top != NULL)
+	if (bench && !bench->strategy_name)
 	{
-		pos = find_max_pos(b);
-		rotate_b_to_top(b, bench, pos);
-		pa(a, b, bench);
+		bench->strategy_name = "Medium";
+		bench->complexity = "O(n * sqrt(n))";
 	}
-}
-
-void	sort_medium(t_stack *a, t_stack *b, t_bench *bench)
-{
-	if (a == NULL || b == NULL a->top == NULL || a->size < 2)
-		return;
 	push_chunks_to_b(a, b, bench);
 	if (a->size == 2 && a->top->value > a->top->next->value)
 		sa(a, bench);
 	else if (a->size == 3)
 		sort_three_nodes(a, bench);
-	pull_all_from_b(a, b, bench);
+	while (b->size > 0 && b->top != NULL)
+	{
+		pos = find_max_pos(b);
+		rotate_stack_to_top(b, bench, pos);
+		pa(a, b, bench);
+	}
 }
