@@ -6,7 +6,7 @@
 /*   By: wkuay <wkuay@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 14:18:47 by kitang            #+#    #+#             */
-/*   Updated: 2026/12/01 10:44:24 by wkuay            ###   ########.fr       */
+/*   Updated: 2026/12/01 15:07:34 by wkuay            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,6 +67,7 @@ void				*ft_memcpy(void *dest, const void *src, size_t n);
 char				*ft_strdup(const char *s);
 char				*ft_substr(char const *s, unsigned int start, size_t len);
 int					ft_strcmp(const char *s1, const char *s2);
+void				assign_indices(t_stack *a);
 void				init_bench(t_bench *bench);
 char				**ft_split(char const *s, char c);
 void				free_tokens(char **tokens);

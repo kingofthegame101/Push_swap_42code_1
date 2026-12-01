@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_simple.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kitang <kitang@student.42.fr>              +#+  +:+       +#+        */
+/*   By: wkuay <wkuay@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 17:45:19 by wkuay             #+#    #+#             */
-/*   Updated: 2026/11/30 17:34:04 by kitang           ###   ########.fr       */
+/*   Updated: 2026/12/01 13:13:52 by wkuay            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,7 +80,10 @@ void	sort_three_nodes(t_stack *a, t_bench *bench)
 	else if (top > mid && mid < bot && top > bot)
 		ra(a, bench);
 	else if (top < mid && mid > bot && top < bot)
+	{
 		sa(a, bench);
+		ra(a, bench);
+	}
 	else if (top < mid && mid > bot && top > bot)
 		rra(a, bench);
 }

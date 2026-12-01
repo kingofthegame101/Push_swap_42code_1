@@ -24,6 +24,36 @@ int	ft_strcmp(const char *s1, const char *s2)
 	return ((unsigned char)(s1[i]) - (unsigned char)(s2[i]));
 }
 
+static int	count_smaller(t_stack *a, int value)
+{
+	t_node	*cur;
+	int		count;
+
+	count = 0;
+	cur = a->top;
+	while (cur != NULL)
+	{
+		if (cur->value < value)
+			count++;
+		cur = cur->next;
+	}
+	return (count);
+}
+
+void	assign_indices(t_stack *a)
+{
+	t_node *cur;
+
+	if (a == NULL || a->top == NULL)
+		return ;
+	cur = a->top;
+	while (cur != NULL)
+	{
+		cur->index = count_smaller(a, cur->value);
+		cur = cur->next;
+	}
+}
+
 void	init_bench(t_bench *bench)
 {
 	if (bench == NULL)
