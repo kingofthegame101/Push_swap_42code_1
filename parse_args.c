@@ -30,9 +30,9 @@ static int	parse_sign(const char *s, int *i)
 
 static int	parse_int_inputs(const char *s, int *out)
 {
-	long	val;
-	int		sign;
-	int		i;
+	unsigned long	val;
+	int				sign;
+	int				i;
 
 	if (s == NULL || out == NULL || s[0] == '\0')
 		return (0);
@@ -43,15 +43,15 @@ static int	parse_int_inputs(const char *s, int *out)
 	val = 0;
 	while (s[i] >= '0' && s[i] <= '9')
 	{
-		val = val * 10 + (s[i] - '0');
-		if ((sign == 1 && val > INT_MAX)
-			|| (sign == -1 && val > (long)INT_MAX + 1))
+		if ((sign == 1 && val > (unsigned long)INT_MAX)
+			|| (sign == -1 && val > -(unsigned long)INT_MIN))
 			return (0);
+		val = val * 10 + (s[i] - '0');
 		i++;
 	}
 	if (s[i] != '\0')
 		return (0);
-	*out = (int)(val * sign);
+	*out = (long)(val * sign);
 	return (1);
 }
 
@@ -96,7 +96,7 @@ int	process_tokens(char **tokens, t_stack *stack)
 	{
 		if (parse_int_inputs(tokens[i], &nbr) == 0)
 			return (0);
-		if (is_duplicate(stack, nbr))
+		if (is_duplicate(stack, nbr) != 0)
 			return (0);
 		if (stack_append(stack, nbr) == 0)
 			return (0);

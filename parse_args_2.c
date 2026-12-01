@@ -34,33 +34,6 @@ int	stack_append(t_stack *stack, int value)
 	return (1);
 }
 
-int	parse_args(int argc, char **argv, t_stack *stack)
-{
-	char	**tokens;
-	int		i;
-
-	if (argv == NULL || stack == NULL)
-		return (0);
-	i = 1;
-	while (i < argc)
-	{
-		tokens = ft_split(argv[i], ' ');
-		if (tokens == NULL || tokens[0] == NULL)
-		{
-			free_tokens(tokens);
-			return (0);
-		}
-		if (process_tokens(tokens, stack) == 0)
-		{
-			free_tokens(tokens);
-			return (0);
-		}
-		free_tokens(tokens);
-		i++;
-	}
-	return (1);
-}
-
 static t_strategy	match_strategy(const char *arg)
 {
 	if (arg == NULL)
@@ -74,6 +47,31 @@ static t_strategy	match_strategy(const char *arg)
 	if (ft_strcmp(arg, "--adaptive") == 0 || ft_strcmp(arg, "adaptive") == 0)
 		return (STRAT_ADAPTIVE);
 	return (STRAT_NONE);
+}
+
+int	parse_args(int argc, char **argv, t_stack *stack)
+{
+	char	**tokens;
+	int		i;
+
+	if (argv == NULL || stack == NULL)
+		return (0);
+	i = 0;
+	while (++i < argc)
+	{
+		if (match_strategy(argv[i]) != STRAT_NONE
+			|| ft_strcmp(argv[i], "--bench") == 0)
+			continue ;
+		tokens = ft_split(argv[i], ' ');
+		if (tokens == NULL || tokens[0] == NULL
+			|| process_tokens(tokens, stack) == 0)
+		{
+			free_tokens(tokens);
+			return (0);
+		}
+		free_tokens(tokens);
+	}
+	return (1);
 }
 
 int	parse_strategy_argv(int argc, char **argv, t_strategy *strat, int *bench_on)

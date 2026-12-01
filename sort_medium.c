@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_medium.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kitang <kitang@student.42.fr>              +#+  +:+       +#+        */
+/*   By: wkuay <wkuay@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 17:45:16 by wkuay             #+#    #+#             */
-/*   Updated: 2026/11/30 17:34:46 by kitang           ###   ########.fr       */
+/*   Updated: 2026/12/01 15:17:35 by wkuay            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,20 +14,18 @@
 
 static void	push_one_chunk(t_stack *a, t_stack *b, t_bench *bench, int limit)
 {
-	int	pushed_in_pass;
+	int	nbr_pushed;
 	int	max_to_push;
 
 	max_to_push = a->size;
-	pushed_in_pass = 0;
-	while (a->size > 3 && a->top != NULL && pushed_in_pass < max_to_push)
+	nbr_pushed = 0;
+	while (a->size > 3 && a->top != NULL && nbr_pushed < max_to_push)
 	{
 		if (a->top->index < limit)
-		{
 			pb(a, b, bench);
-			pushed_in_pass++;
-		}
 		else
 			ra(a, bench);
+		nbr_pushed++;
 	}
 }
 
@@ -109,6 +107,7 @@ void	sort_medium(t_stack *a, t_stack *b, t_bench *bench)
 		bench->strategy_name = "Medium";
 		bench->complexity = "O(n * sqrt(n))";
 	}
+	assign_indices(a);
 	push_chunks_to_b(a, b, bench);
 	if (a->size == 2 && a->top->value > a->top->next->value)
 		sa(a, bench);
