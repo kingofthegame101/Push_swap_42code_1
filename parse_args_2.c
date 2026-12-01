@@ -84,7 +84,7 @@ int	parse_strategy_argv(int argc, char **argv, t_strategy *strat, int *bench_on)
 	if (argv == NULL || strat == NULL)
 		return (0);
 	*strat = STRAT_NONE;
-	if (bench_one != NULL)
+	if (bench_on != NULL)
 		*bench_on = 0;
 	i = 0;
 	while (++i < argc)
@@ -96,7 +96,7 @@ int	parse_strategy_argv(int argc, char **argv, t_strategy *strat, int *bench_on)
 				return (0);
 			*strat = found;
 		}
-		else if (bench_one != NULL && ft_strcmp(argv[i], "--bench") == 0)
+		else if (bench_on != NULL && ft_strcmp(argv[i], "--bench") == 0)
 			*bench_on = 1;
 	}
 	if (*strat == STRAT_NONE)
