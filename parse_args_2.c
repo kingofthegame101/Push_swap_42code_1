@@ -60,6 +60,7 @@ int	parse_args(int argc, char **argv, t_stack *stack)
 	}
 	return (1);
 }
+
 static t_strategy	match_strategy(const char *arg)
 {
 	if (arg == NULL)

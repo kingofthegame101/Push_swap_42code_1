@@ -24,11 +24,11 @@ int	ft_strcmp(const char *s1, const char *s2)
 	return ((unsigned char)(s1[i]) - (unsigned char)(s2[i]));
 }
 
-void    init_bench(t_bench *bench)
+void	init_bench(t_bench *bench)
 {
-    if (bench == NULL)
-        return ;
-    bench->enabled = 0;
+	if (bench == NULL)
+		return ;
+	bench->enabled = 0;
 	bench->disorder = 0.0;
 	bench->strategy_name = NULL;
 	bench->complexity = NULL;
@@ -45,5 +45,3 @@ void    init_bench(t_bench *bench)
 	bench->rrb = 0;
 	bench->rrr = 0;
 }
-
-

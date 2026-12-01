@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kitang <kitang@student.42.fr>              +#+  +:+       +#+        */
+/*   By: wkuay <wkuay@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 14:18:47 by kitang            #+#    #+#             */
-/*   Updated: 2026/11/30 17:39:48 by kitang           ###   ########.fr       */
+/*   Updated: 2026/12/01 10:44:24 by wkuay            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,8 +73,10 @@ void				free_tokens(char **tokens);
 int					process_tokens(char **tokens, t_stack *stack);
 int					stack_append(t_stack *stack, int value);
 int					parse_args(int argc, char **argv, t_stack *stack);
-int					parse_strategy_argv(int argc, char **argv, t_strategy *strat, int *bench_on);
-void				dispatch_sort(t_stack *a, t_stack *b, t_bench *bench, t_strategy strat);
+int					parse_strategy_argv(int argc, char **argv,
+						t_strategy *strat, int *bench_on);
+void				dispatch_sort(t_stack *a, t_stack *b, t_bench *bench,
+						t_strategy strat);
 void				sort_three_nodes(t_stack *a, t_bench *bench);
 
 void				sa(t_stack *a, t_bench *bench);
